@@ -5,7 +5,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>IGIIDeation 2025 – Judging Portal</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -30,10 +29,10 @@
         <button class="active" data-view="submit">1 · Participant Submission</button>
         <button data-view="entries">2 · Entries &amp; Judging</button>
         <button data-view="rubric">Rubric Reference</button>
+        <a class="nav-link" href="results.html" style="margin-left:auto">Public Results</a>
     </nav>
 
     <main>
-        <!-- VIEW 1 -->
         <section id="view-submit" class="view active">
             <div class="card">
                 <h2>Participant Submission Form</h2>
@@ -85,7 +84,6 @@
             </div>
         </section>
 
-        <!-- VIEW 2 -->
         <section id="view-entries" class="view">
             <div class="card">
                 <h2>Entries &amp; Committee Judging</h2>
@@ -94,7 +92,6 @@
             </div>
         </section>
 
-        <!-- VIEW 3 -->
         <section id="view-rubric" class="view">
             <div class="card">
                 <h2>Official Rubric – IGIIDeation 2025</h2>
@@ -104,7 +101,6 @@
         </section>
     </main>
 
-    <!-- MODAL -->
     <div class="modal-backdrop" id="modalBackdrop">
         <div class="modal">
             <div class="row" style="justify-content:space-between;margin-bottom:6px">
@@ -115,7 +111,7 @@
             <div id="criterion-list"></div>
             <div class="criterion">
                 <h4>7. Jury Comments (if any)</h4>
-                <textarea id="juryComments"></textarea>
+                <textarea id="juryComments" placeholder="Overall remarks from the committee..."></textarea>
             </div>
             <div class="criterion">
                 <h4>Judge Name (optional)</h4>

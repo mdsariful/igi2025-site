@@ -5,7 +5,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>IGIIDeation 2025 – Results &amp; Medals</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -28,14 +27,13 @@
     <nav>
         <a class="nav-link" href="index.html">Home</a>
         <a class="nav-link active" href="results.html">Results &amp; Medals</a>
-        <a class="nav-link" href="judge.html" style="margin-left:auto; border-color:#cbd5e1; color:#5a6b85;">Judge
-            Login</a>
+        <a class="nav-link" href="judge.html" style="margin-left:auto">Committee Portal</a>
     </nav>
 
     <main>
         <div class="card">
             <h2>Results &amp; Medal Awards</h2>
-            <div class="sub">Medals are computed from the official committee rubric scores.</div>
+            <div class="sub">Medals are computed automatically from the official committee rubric scores.</div>
             <div class="medal-strip" id="medal-summary" style="margin-bottom:20px"></div>
             <div class="row no-print" style="margin-bottom:16px">
                 <button class="btn ghost" onclick="window.print()">Print / Save as PDF</button>
@@ -59,10 +57,10 @@
 
             document.getElementById("medal-summary").innerHTML = `
     <div class="medal-card"><div class="count">${entries.length}</div><div class="label">Total Entries</div></div>
-    <div class="medal-card"><div class="count">${counts.Gold}</div><div class="label">Gold</div></div>
-    <div class="medal-card"><div class="count">${counts.Silver}</div><div class="label">Silver</div></div>
-    <div class="medal-card"><div class="count">${counts.Bronze}</div><div class="label">Bronze</div></div>
-    <div class="medal-card"><div class="count">${counts.Merit}</div><div class="label">Merit</div></div>
+    <div class="medal-card gold"><div class="count">${counts.Gold}</div><div class="label">Gold</div></div>
+    <div class="medal-card silver"><div class="count">${counts.Silver}</div><div class="label">Silver</div></div>
+    <div class="medal-card bronze"><div class="count">${counts.Bronze}</div><div class="label">Bronze</div></div>
+    <div class="medal-card merit"><div class="count">${counts.Merit}</div><div class="label">Merit</div></div>
     <div class="medal-card"><div class="count">${counts.Pending}</div><div class="label">Pending</div></div>`;
 
             const box = document.getElementById("results-table");
@@ -80,7 +78,7 @@
                 const m = getMedal(total, e.scored);
                 return `
           <tr>
-            <td>${i + 1}</td>
+            <td><b>#${i + 1}</b></td>
             <td><b>${esc(e.teamName)}</b></td>
             <td>${esc(e.institution)}</td>
             <td>${e.scored ? `<b>${total}</b>/30` : "—"}</td>

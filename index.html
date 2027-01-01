@@ -5,7 +5,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IGIIDeation 2025 – Official Portal</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -25,23 +24,38 @@
   <nav>
     <a class="nav-link active" href="index.html">Home</a>
     <a class="nav-link" href="results.html">Results &amp; Medals</a>
-    <a class="nav-link" href="judge.html" style="margin-left:auto; border-color:#cbd5e1; color:#5a6b85;">Judge Login</a>
+    <a class="nav-link" href="judge.html" style="margin-left:auto">Committee Portal</a>
   </nav>
 
   <main>
-    <div class="card hero">
-      <h2>Welcome to IGIIDeation 2025</h2>
-      <p>International Grand Invention, Innovation and Design Expo. Hosted by KICT, International Islamic University
-        Malaysia (IIUM).</p>
-      <div class="row" style="justify-content:center">
-        <a class="btn" href="results.html">View Results</a>
-        <a class="btn ghost" href="judge.html">Committee Judging Portal</a>
+    <div class="hero-banner">
+      <span class="eyebrow">KICT · IIUM</span>
+      <h2>International Grand Invention, Innovation &amp; Design Expo 2025</h2>
+      <p>Showcasing pioneering ideas and breakthrough technologies from student innovators across institutions.
+        Evaluation is conducted by the official committee panel using a 30-point rubric.</p>
+      <div class="hero-actions">
+        <a class="btn primary-light" href="results.html">View Official Results</a>
+        <a class="btn outline-light" href="judge.html">Committee Judging Portal</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="v">30</div>
+          <div class="k">Max Points</div>
+        </div>
+        <div class="hero-stat">
+          <div class="v">6</div>
+          <div class="k">Rubric Criteria</div>
+        </div>
+        <div class="hero-stat">
+          <div class="v">4</div>
+          <div class="k">Medal Tiers</div>
+        </div>
       </div>
     </div>
 
     <div class="card">
-      <h2>Evaluation Rubric</h2>
-      <div class="sub">All entries are evaluated across 6 core criteria (max 30 points).</div>
+      <h2>Official Evaluation Rubric</h2>
+      <div class="sub">All entries are evaluated across 6 core criteria (0–5 points each, maximum 30 points).</div>
       <div id="rubric-table" class="table-wrap"></div>
     </div>
   </main>
