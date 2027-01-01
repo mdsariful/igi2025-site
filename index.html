@@ -1,719 +1,913 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>IGI 2025 – International Grand Innovatex Challenges | Judging Portal</title>
-<style>
-  :root{
-    --navy:#0b1f5c;
-    --blue:#1e3a8a;
-    --accent:#00a3c4;
-    --gold:#d4af37;
-    --silver:#9aa4b2;
-    --bronze:#b06a3b;
-    --bg:#f4f7fb;
-    --card:#ffffff;
-    --text:#12203a;
-    --muted:#5b6b85;
-    --border:#dbe4f0;
-    --danger:#c0392b;
-    --ok:#1e8e5a;
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:var(--bg);color:var(--text);
-  }
-  header{
-    background:linear-gradient(120deg,var(--navy),var(--blue) 60%,var(--accent));
-    color:#fff;padding:22px 28px;display:flex;flex-wrap:wrap;
-    align-items:center;justify-content:space-between;gap:12px;
-  }
-  header h1{margin:0;font-size:20px;letter-spacing:.5px}
-  header p{margin:2px 0 0;font-size:12.5px;opacity:.85;font-style:italic}
-  .badge{
-    background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);
-    padding:6px 12px;border-radius:999px;font-size:12px;
-  }
-  nav{
-    display:flex;gap:6px;padding:12px 28px;background:#fff;
-    border-bottom:1px solid var(--border);flex-wrap:wrap;
-  }
-  nav button{
-    border:1px solid var(--border);background:#fff;color:var(--blue);
-    padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13.5px;
-  }
-  nav button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
-  main{padding:24px 28px;max-width:1400px;margin:0 auto}
-  .view{display:none}
-  .view.active{display:block}
-  .card{
-    background:var(--card);border:1px solid var(--border);border-radius:14px;
-    padding:20px;margin-bottom:20px;box-shadow:0 2px 10px rgba(11,31,92,.05);
-  }
-  .card h2{margin:0 0 4px;font-size:17px;color:var(--navy)}
-  .card .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
-  .grid{display:grid;gap:14px}
-  .grid.two{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-  .grid.three{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-  label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
-  input[type=text],input[type=email],input[type=number],select,textarea{
-    width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;
-    font-size:14px;font-family:inherit;background:#fff;color:var(--text);
-  }
-  textarea{min-height:80px;resize:vertical}
-  input:focus,select:focus,textarea:focus{outline:2px solid rgba(0,163,196,.35);border-color:var(--accent)}
-  .btn{
-    background:var(--blue);color:#fff;border:none;padding:11px 20px;border-radius:9px;
-    font-weight:700;cursor:pointer;font-size:14px;
-  }
-  .btn:hover{filter:brightness(1.08)}
-  .btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--border)}
-  .btn.danger{background:var(--danger)}
-  .btn.small{padding:6px 12px;font-size:12.5px;border-radius:7px}
-  .btn.gold{background:var(--gold);color:#2b2200}
-  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  table{width:100%;border-collapse:collapse;font-size:13.5px}
-  th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
-  th{background:#f8fafd;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
-  tr:hover td{background:#fafcff}
-  .pill{
-    display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;
-    font-weight:700;letter-spacing:.3px;
-  }
-  .pill.pending{background:#eef2f8;color:#5b6b85}
-  .pill.scored{background:#e6f4ee;color:var(--ok)}
-  .pill.gold{background:#fff6d8;color:#8a6d00;border:1px solid #e8cf7a}
-  .pill.silver{background:#eef1f5;color:#4b5563;border:1px solid #cfd6e0}
-  .pill.bronze{background:#fbeee5;color:#8a4b22;border:1px solid #e6bfa3}
-  .pill.merit{background:#f1f0fa;color:#4b3f8a;border:1px solid #cdc7ea}
-  .empty{color:var(--muted);font-size:13.5px;padding:14px 0;font-style:italic}
-  .rubric-box{
-    background:#f8fafd;border:1px dashed var(--border);border-radius:10px;
-    padding:12px 14px;font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.5;
-  }
-  .criterion{
-    border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px;
-    background:#fff;
-  }
-  .criterion h4{margin:0 0 8px;font-size:14.5px;color:var(--navy)}
-  .score-row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
-  .score-row .desc{flex:1;min-width:260px}
-  .score-row .score{width:130px}
-  .desc div{font-size:12px;color:var(--muted);margin:4px 0}
-  .desc b{color:var(--text)}
-  .total-bar{
-    display:flex;justify-content:space-between;align-items:center;
-    background:linear-gradient(90deg,#f8fafd,#eef4ff);border:1px solid var(--border);
-    border-radius:12px;padding:14px 18px;margin-top:6px;
-  }
-  .total-bar .big{font-size:26px;font-weight:800;color:var(--navy)}
-  .file-tag{
-    display:inline-block;background:#eef4ff;border:1px solid #cfe0ff;color:var(--blue);
-    font-size:12px;padding:3px 9px;border-radius:6px;margin:2px 4px 2px 0;
-  }
-  .modal-backdrop{
-    position:fixed;inset:0;background:rgba(11,31,92,.45);display:none;
-    align-items:center;justify-content:center;padding:20px;z-index:1000;
-  }
-  .modal-backdrop.open{display:flex}
-  .modal{
-    background:#fff;border-radius:16px;max-width:900px;width:100%;
-    max-height:90vh;overflow:auto;padding:24px;
-  }
-  .toast{
-    position:fixed;bottom:22px;right:22px;background:var(--navy);color:#fff;
-    padding:12px 18px;border-radius:10px;font-size:13.5px;opacity:0;
-    transition:opacity .25s;pointer-events:none;z-index:2000;
-  }
-  .toast.show{opacity:1}
-  .medal-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-  .medal-card{
-    border-radius:14px;padding:18px;border:1px solid var(--border);background:#fff;
-  }
-  .medal-card .count{font-size:30px;font-weight:800;color:var(--navy)}
-  .medal-card .label{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
-  @media print{
-    header,nav,.no-print{display:none!important}
-    main{padding:0}
-    .card{box-shadow:none;break-inside:avoid}
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGI 2025 – International Grand Innovatex Challenges | Judging Portal</title>
+  <style>
+    :root {
+      --navy: #0b1f5c;
+      --blue: #1e3a8a;
+      --accent: #00a3c4;
+      --gold: #d4af37;
+      --silver: #9aa4b2;
+      --bronze: #b06a3b;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #12203a;
+      --muted: #5b6b85;
+      --border: #dbe4f0;
+      --danger: #c0392b;
+      --ok: #1e8e5a;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text)
+    }
+
+    header {
+      background: linear-gradient(120deg, var(--navy), var(--blue) 60%, var(--accent));
+      color: #fff;
+      padding: 22px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: .5px
+    }
+
+    header p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      opacity: .85;
+      font-style: italic
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, .15);
+      border: 1px solid rgba(255, 255, 255, .35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px
+    }
+
+    nav {
+      display: flex;
+      gap: 6px;
+      padding: 12px 28px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap
+    }
+
+    nav button {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--blue);
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.5px
+    }
+
+    nav button.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue)
+    }
+
+    main {
+      padding: 24px 28px;
+      max-width: 1400px;
+      margin: 0 auto
+    }
+
+    .view {
+      display: none
+    }
+
+    .view.active {
+      display: block
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(11, 31, 92, .05)
+    }
+
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      color: var(--navy)
+    }
+
+    .card .sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 16px
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr))
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px
+    }
+
+    input[type=text],
+    input[type=email],
+    input[type=url],
+    input[type=number],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid rgba(0, 163, 196, .35);
+      border-color: var(--accent)
+    }
+
+    .btn {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px
+    }
+
+    .btn:hover {
+      filter: brightness(1.08)
+    }
+
+    .btn.ghost {
+      background: #fff;
+      color: var(--blue);
+      border: 1px solid var(--border)
+    }
+
+    .btn.danger {
+      background: var(--danger)
+    }
+
+    .btn.small {
+      padding: 6px 12px;
+      font-size: 12.5px;
+      border-radius: 7px
+    }
+
+    .btn.gold {
+      background: var(--gold);
+      color: #2b2200
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top
+    }
+
+    th {
+      background: #f8fafd;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .4px
+    }
+
+    tr:hover td {
+      background: #fafcff
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .3px
+    }
+
+    .pill.pending {
+      background: #eef2f8;
+      color: #5b6b85
+    }
+
+    .pill.scored {
+      background: #e6f4ee;
+      color: var(--ok)
+    }
+
+    .pill.gold {
+      background: #fff6d8;
+      color: #8a6d00;
+      border: 1px solid #e8cf7a
+    }
+
+    .pill.silver {
+      background: #eef1f5;
+      color: #4b5563;
+      border: 1px solid #cfd6e0
+    }
+
+    .pill.bronze {
+      background: #fbeee5;
+      color: #8a4b22;
+      border: 1px solid #e6bfa3
+    }
+
+    .pill.merit {
+      background: #f1f0fa;
+      color: #4b3f8a;
+      border: 1px solid #cdc7ea
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 13.5px;
+      padding: 14px 0;
+      font-style: italic
+    }
+
+    .rubric-box {
+      background: #f8fafd;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.5
+    }
+
+    .criterion {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fff
+    }
+
+    .criterion h4 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      color: var(--navy)
+    }
+
+    .score-row {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      flex-wrap: wrap
+    }
+
+    .score-row .desc {
+      flex: 1;
+      min-width: 260px
+    }
+
+    .score-row .score {
+      width: 130px
+    }
+
+    .desc div {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 4px 0
+    }
+
+    .desc b {
+      color: var(--text)
+    }
+
+    .total-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, #f8fafd, #eef4ff);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-top: 6px
+    }
+
+    .total-bar .big {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--navy)
+    }
+
+    .file-tag {
+      display: inline-block;
+      background: #eef4ff;
+      border: 1px solid #cfe0ff;
+      color: var(--blue);
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin: 2px 4px 2px 0;
+      text-decoration: none;
+      word-break: break-all
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 31, 92, .45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000
+    }
+
+    .modal-backdrop.open {
+      display: flex
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 24px
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      opacity: 0;
+      transition: opacity .25s;
+      pointer-events: none;
+      z-index: 2000
+    }
+
+    .toast.show {
+      opacity: 1
+    }
+
+    .medal-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px
+    }
+
+    .medal-card {
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      background: #fff
+    }
+
+    .medal-card .count {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--navy)
+    }
+
+    .medal-card .label {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .5px
+    }
+
+    @media print {
+
+      header,
+      nav,
+      .no-print {
+        display: none !important
+      }
+
+      main {
+        padding: 0
+      }
+
+      .card {
+        box-shadow: none;
+        break-inside: avoid
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<header>
-  <div>
-    <h1>IGI 2025 · International Grand Innovatex Challenges</h1>
-    <p>Revolutionizing Ideas for Pioneering the Future</p>
-  </div>
-  <div class="badge">Judging Portal</div>
-</header>
+  <header>
+    <div>
+      <h1>IGI 2025 · International Grand Innovatex Challenges</h1>
+      <p>Revolutionizing Ideas for Pioneering the Future</p>
+    </div>
+    <div class="badge">Judging Portal</div>
+  </header>
 
-<nav>
-  <button class="active" data-view="submit">1. Participant Submission</button>
-  <button data-view="entries">2. Entries &amp; Judging</button>
-  <button data-view="results">3. Results &amp; Medals</button>
-  <button data-view="rubric">Rubric Reference</button>
-</nav>
+  <nav>
+    <button class="active" data-view="submit">1. Participant Submission</button>
+    <button data-view="entries">2. Entries &amp; Judging</button>
+    <button data-view="results">3. Results &amp; Medals</button>
+    <button data-view="rubric">Rubric Reference</button>
+  </nav>
 
-<main>
+  <main>
 
-<!-- ================= VIEW 1: SUBMISSION ================= -->
-<section id="view-submit" class="view active">
-  <div class="card">
-    <h2>Participant Submission Form</h2>
-    <div class="sub">Upload the paper, presentation slides, video presentation and supporting documents (copyright, publication, patent, LOI, etc.).</div>
+    <!-- VIEW 1: SUBMISSION -->
+    <section id="view-submit" class="view active">
+      <div class="card">
+        <h2>Participant Submission Form</h2>
+        <div class="sub">Paste Google Drive links for the paper, presentation slides, video presentation and supporting
+          documents (copyright, publication, patent, LOI, etc.).</div>
 
-    <form id="submission-form">
-      <div class="grid two">
-        <div>
-          <label>Team / Product Name *</label>
-          <input type="text" id="teamName" required placeholder="e.g. AquaPure" />
-        </div>
-        <div>
-          <label>Institution / Organization *</label>
-          <input type="text" id="institution" required placeholder="e.g. Universiti Teknologi Malaysia" />
-        </div>
-        <div>
-          <label>Team Leader Name *</label>
-          <input type="text" id="leaderName" required />
-        </div>
-        <div>
-          <label>Team Leader Email *</label>
-          <input type="email" id="leaderEmail" required />
-        </div>
-      </div>
-
-      <div style="margin-top:14px">
-        <label>Short Abstract / Description</label>
-        <textarea id="abstract" placeholder="Briefly describe the innovation..."></textarea>
-      </div>
-
-      <div class="grid three" style="margin-top:14px">
-        <div>
-          <label>Paper (PDF/DOC) *</label>
-          <input type="file" id="filePaper" accept=".pdf,.doc,.docx" />
-          <div class="file-tag" id="tagPaper">No file</div>
-        </div>
-        <div>
-          <label>Presentation Slides (PPT/PDF) *</label>
-          <input type="file" id="fileSlides" accept=".pdf,.ppt,.pptx" />
-          <div class="file-tag" id="tagSlides">No file</div>
-        </div>
-        <div>
-          <label>Video Presentation (≤ 5 min) *</label>
-          <input type="file" id="fileVideo" accept="video/*,.mp4,.mov" />
-          <div class="file-tag" id="tagVideo">No file</div>
-        </div>
-      </div>
-
-      <div class="grid two" style="margin-top:14px">
-        <div>
-          <label>Supporting Documents (copyright, publication, patent, LOI, etc.)</label>
-          <input type="file" id="fileSupport" multiple />
-          <div class="file-tag" id="tagSupport">No file</div>
-        </div>
-        <div>
-          <label>Number of Supporting Documents</label>
-          <input type="number" id="supportCount" min="0" value="0" />
-          <div class="rubric-box" style="margin-top:8px">
-            Rubric #6: <b>0</b> = no related documents · <b>1</b> = only ONE document ·
-            <b>2+</b> = many remarkable achievements.
+        <form id="submission-form">
+          <div class="grid two">
+            <div>
+              <label>Team / Product Name *</label>
+              <input type="text" id="teamName" required placeholder="e.g. AquaPure" />
+            </div>
+            <div>
+              <label>Institution / Organization *</label>
+              <input type="text" id="institution" required placeholder="e.g. Universiti Teknologi Malaysia" />
+            </div>
+            <div>
+              <label>Team Leader Name *</label>
+              <input type="text" id="leaderName" required />
+            </div>
+            <div>
+              <label>Team Leader Email *</label>
+              <input type="email" id="leaderEmail" required />
+            </div>
           </div>
+
+          <div style="margin-top:14px">
+            <label>Short Abstract / Description</label>
+            <textarea id="abstract" placeholder="Briefly describe the innovation..."></textarea>
+          </div>
+
+          <div class="grid two" style="margin-top:14px">
+            <div>
+              <label>Paper Link (Google Drive / PDF) *</label>
+              <input type="url" id="linkPaper" required placeholder="https://drive.google.com/..." />
+            </div>
+            <div>
+              <label>Presentation Slides Link (PPT/PDF) *</label>
+              <input type="url" id="linkSlides" required placeholder="https://drive.google.com/..." />
+            </div>
+          </div>
+
+          <div class="grid two" style="margin-top:14px">
+            <div>
+              <label>Video Presentation Link (≤ 5 min) *</label>
+              <input type="url" id="linkVideo" required placeholder="https://drive.google.com/..." />
+            </div>
+            <div>
+              <label>Supporting Documents Link (copyright, publication, patent, LOI, etc.)</label>
+              <input type="url" id="linkSupport" placeholder="https://drive.google.com/..." />
+            </div>
+          </div>
+
+          <div class="grid two" style="margin-top:14px">
+            <div>
+              <label>Number of Supporting Documents</label>
+              <input type="number" id="supportCount" min="0" value="0" />
+            </div>
+            <div>
+              <div class="rubric-box" style="margin-top:22px">
+                Rubric #6: <b>0</b> = no related documents · <b>1</b> = only ONE document ·
+                <b>2+</b> = many remarkable achievements.
+              </div>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:18px">
+            <button type="submit" class="btn">Submit Entry</button>
+            <button type="reset" class="btn ghost">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Submitted Entries</h2>
+        <div class="sub">Newest submissions appear here. Go to <b>Entries &amp; Judging</b> to score them.</div>
+        <div id="submitted-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ENTRIES & JUDGING -->
+    <section id="view-entries" class="view">
+      <div class="card">
+        <h2>Entries &amp; Committee Judging</h2>
+        <div class="sub">Select an entry to open the rubric scoring sheet.</div>
+        <div id="entries-table"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS -->
+    <section id="view-results" class="view">
+      <div class="card">
+        <h2>Results &amp; Medal Awards</h2>
+        <div class="sub">Medals are computed automatically from the committee's rubric scores.</div>
+
+        <div class="medal-strip" id="medal-summary" style="margin-bottom:18px"></div>
+
+        <div class="row no-print" style="margin-bottom:14px">
+          <button class="btn ghost" onclick="window.print()">Print / Save as PDF</button>
+          <button class="btn ghost" id="exportJson">Export Results (JSON)</button>
+          <button class="btn danger" id="resetAll">Reset All Data</button>
         </div>
+
+        <div id="results-table"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: RUBRIC -->
+    <section id="view-rubric" class="view">
+      <div class="card">
+        <h2>Official Rubric – IGI 2025</h2>
+        <div class="sub">Total possible score: 30 points (6 scored criteria × 5 points). Jury Comments are recorded but
+          not scored.</div>
+        <div id="rubric-table"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JUDGING MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        <h2 id="modalTitle" style="margin:0;font-size:18px;color:var(--navy)">Judging Entry</h2>
+        <button class="btn ghost small" id="closeModal">Close</button>
+      </div>
+      <div class="sub" id="modalSub" style="color:var(--muted);font-size:13px;margin-bottom:16px"></div>
+
+      <div id="criterion-list"></div>
+
+      <div class="criterion">
+        <h4>7. Jury Comments (if any)</h4>
+        <textarea id="juryComments" placeholder="Overall remarks from the committee..."></textarea>
+      </div>
+
+      <div class="total-bar">
+        <div>
+          <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Total Score</div>
+          <div class="big"><span id="totalScore">0</span> / 30</div>
+        </div>
+        <div id="medalPreview" class="pill pending">Not scored yet</div>
       </div>
 
       <div class="row" style="margin-top:18px">
-        <button type="submit" class="btn">Submit Entry</button>
-        <button type="reset" class="btn ghost">Reset</button>
+        <button class="btn gold" id="saveScore">Save Score</button>
+        <button class="btn ghost" id="cancelScore">Cancel</button>
       </div>
-    </form>
-  </div>
-
-  <div class="card">
-    <h2>Submitted Entries</h2>
-    <div class="sub">Newest submissions appear here. Go to <b>Entries &amp; Judging</b> to score them.</div>
-    <div id="submitted-list"></div>
-  </div>
-</section>
-
-<!-- ================= VIEW 2: ENTRIES & JUDGING ================= -->
-<section id="view-entries" class="view">
-  <div class="card">
-    <h2>Entries &amp; Committee Judging</h2>
-    <div class="sub">Select an entry to open the rubric scoring sheet.</div>
-    <div id="entries-table"></div>
-  </div>
-</section>
-
-<!-- ================= VIEW 3: RESULTS ================= -->
-<section id="view-results" class="view">
-  <div class="card">
-    <h2>Results &amp; Medal Awards</h2>
-    <div class="sub">Medals are computed automatically from the committee's rubric scores.</div>
-
-    <div class="medal-strip" id="medal-summary" style="margin-bottom:18px"></div>
-
-    <div class="row no-print" style="margin-bottom:14px">
-      <button class="btn ghost" onclick="window.print()">Print / Save as PDF</button>
-      <button class="btn ghost" id="exportJson">Export Results (JSON)</button>
-      <button class="btn danger" id="resetAll">Reset All Data</button>
-    </div>
-
-    <div id="results-table"></div>
-  </div>
-</section>
-
-<!-- ================= VIEW 4: RUBRIC ================= -->
-<section id="view-rubric" class="view">
-  <div class="card">
-    <h2>Official Rubric – IGI 2025</h2>
-    <div class="sub">Total possible score: 30 points (6 scored criteria × 5 points). Jury Comments are recorded but not scored.</div>
-    <div id="rubric-table"></div>
-  </div>
-</section>
-
-</main>
-
-<!-- ================= JUDGING MODAL ================= -->
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal">
-    <div class="row" style="justify-content:space-between;margin-bottom:6px">
-      <h2 id="modalTitle" style="margin:0;font-size:18px;color:var(--navy)">Judging Entry</h2>
-      <button class="btn ghost small" id="closeModal">Close</button>
-    </div>
-    <div class="sub" id="modalSub" style="color:var(--muted);font-size:13px;margin-bottom:16px"></div>
-
-    <div id="criterion-list"></div>
-
-    <div class="criterion">
-      <h4>7. Jury Comments (if any)</h4>
-      <textarea id="juryComments" placeholder="Overall remarks from the committee..."></textarea>
-    </div>
-
-    <div class="total-bar">
-      <div>
-        <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Total Score</div>
-        <div class="big"><span id="totalScore">0</span> / 30</div>
-      </div>
-      <div id="medalPreview" class="pill pending">Not scored yet</div>
-    </div>
-
-    <div class="row" style="margin-top:18px">
-      <button class="btn gold" id="saveScore">Save Score</button>
-      <button class="btn ghost" id="cancelScore">Cancel</button>
     </div>
   </div>
-</div>
 
-<div class="toast" id="toast"></div>
+  <div class="toast" id="toast"></div>
 
-<script>
-/* =========================================================
-   DATA MODEL
-   ========================================================= */
-const STORAGE_KEY = "igi2025_entries_v1";
+  <script>
+    const STORAGE_KEY = "igi2025_entries_v1";
 
-const CRITERIA = [
-  {
-    id: "novelty",
-    title: "1. Novelty & Uniqueness",
-    levels: [
-      "0–1: Lacks originality; not unique in concept or design.",
-      "2–3: Some originality, but includes elements that are not completely unique.",
-      "4–5: Highly original and unique, showcasing innovative ideas and approaches."
-    ]
-  },
-  {
-    id: "benefit",
-    title: "2. Benefit to Mankind",
-    levels: [
-      "0–1: Minimal benefit; does not address significant needs.",
-      "2–3: Basic benefits; addresses some needs.",
-      "4–5: Greatly benefits end users at various levels (nation, community, field) and addresses significant needs."
-    ]
-  },
-  {
-    id: "commercialization",
-    title: "3. Commercialization",
-    levels: [
-      "0–1: Not marketable; lacks user-friendliness; difficult to adopt.",
-      "2–3: Some marketability and user-friendliness; requires improvements for wider adoption.",
-      "4–5: Highly marketable and user-friendly; easy to adopt and use."
-    ]
-  },
-  {
-    id: "status",
-    title: "4. Status of Invention / Innovation / Design",
-    levels: [
-      "0–1: Not a prototype or ready for use; lacks recognition or publication.",
-      "2–3: Prototype or ready for use; limited recognition or publication.",
-      "4–5: Prototype or ready for use with excellent recognition or publication, indicating credibility and validation."
-    ]
-  },
-  {
-    id: "video",
-    title: "5. Video Presentation",
-    levels: [
-      "0–1: Poor quality, unclear, not concise; exceeds 5 minutes.",
-      "2–3: Moderate quality, clear but not concise; exactly five minutes.",
-      "4–5: High quality, very clear, concise; within 5 minutes."
-    ]
-  },
-  {
-    id: "documents",
-    title: "6. Supporting Documents",
-    levels: [
-      "0–1: No related documents.",
-      "2–3: Only ONE related document (copyright, publication, patent, LOI, etc.).",
-      "4–5: Many remarkable achievements (copyright, publication, patent, LOI, etc.)."
-    ]
-  }
-];
+    const CRITERIA = [
+      {
+        id: "novelty", title: "1. Novelty & Uniqueness", levels: [
+          "0–1: Lacks originality; not unique in concept or design.",
+          "2–3: Some originality, but includes elements that are not completely unique.",
+          "4–5: Highly original and unique, showcasing innovative ideas and approaches."]
+      },
+      {
+        id: "benefit", title: "2. Benefit to Mankind", levels: [
+          "0–1: Minimal benefit; does not address significant needs.",
+          "2–3: Basic benefits; addresses some needs.",
+          "4–5: Greatly benefits end users at various levels (nation, community, field) and addresses significant needs."]
+      },
+      {
+        id: "commercialization", title: "3. Commercialization", levels: [
+          "0–1: Not marketable; lacks user-friendliness; difficult to adopt.",
+          "2–3: Some marketability and user-friendliness; requires improvements for wider adoption.",
+          "4–5: Highly marketable and user-friendly; easy to adopt and use."]
+      },
+      {
+        id: "status", title: "4. Status of Invention / Innovation / Design", levels: [
+          "0–1: Not a prototype or ready for use; lacks recognition or publication.",
+          "2–3: Prototype or ready for use; limited recognition or publication.",
+          "4–5: Prototype or ready for use with excellent recognition or publication, indicating credibility and validation."]
+      },
+      {
+        id: "video", title: "5. Video Presentation", levels: [
+          "0–1: Poor quality, unclear, not concise; exceeds 5 minutes.",
+          "2–3: Moderate quality, clear but not concise; exactly five minutes.",
+          "4–5: High quality, very clear, concise; within 5 minutes."]
+      },
+      {
+        id: "documents", title: "6. Supporting Documents", levels: [
+          "0–1: No related documents.",
+          "2–3: Only ONE related document (copyright, publication, patent, LOI, etc.).",
+          "4–5: Many remarkable achievements (copyright, publication, patent, LOI, etc.)."]
+      }
+    ];
 
-const MEDALS = [
-  { name: "Gold",   min: 26, cls: "gold"   },
-  { name: "Silver", min: 21, cls: "silver" },
-  { name: "Bronze", min: 16, cls: "bronze" },
-  { name: "Merit",  min: 0,  cls: "merit"  }
-];
+    const MEDALS = [
+      { name: "Gold", min: 26, cls: "gold" },
+      { name: "Silver", min: 21, cls: "silver" },
+      { name: "Bronze", min: 16, cls: "bronze" },
+      { name: "Merit", min: 0, cls: "merit" }
+    ];
 
-/* =========================================================
-   STORAGE HELPERS
-   ========================================================= */
-function loadEntries(){
-  try{
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-  }catch(e){ return []; }
-}
-function saveEntries(entries){
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-}
-function uid(){
-  return "IGI-" + Date.now().toString(36).toUpperCase() + "-" +
-         Math.random().toString(36).slice(2,6).toUpperCase();
-}
+    function loadEntries() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch (e) { return []; } }
+    function saveEntries(entries) { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); }
+    function uid() { return "IGI-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(); }
+    function getMedal(total, hasScores) { if (!hasScores) return { name: "Not scored", cls: "pending" }; for (const m of MEDALS) { if (total >= m.min) return m; } return MEDALS[MEDALS.length - 1]; }
+    function totalOf(entry) { const s = entry.scores || {}; return CRITERIA.reduce((sum, c) => sum + (Number(s[c.id]) || 0), 0); }
+    function isScored(entry) { return entry.scored === true; }
+    function esc(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 
-/* =========================================================
-   MEDAL LOGIC
-   ========================================================= */
-function getMedal(total, hasScores){
-  if(!hasScores) return { name:"Not scored", cls:"pending" };
-  for(const m of MEDALS){
-    if(total >= m.min) return m;
-  }
-  return MEDALS[MEDALS.length-1];
-}
-function totalOf(entry){
-  const s = entry.scores || {};
-  return CRITERIA.reduce((sum,c)=> sum + (Number(s[c.id]) || 0), 0);
-}
-function isScored(entry){
-  return entry.scored === true;
-}
+    document.querySelectorAll("nav button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("view-" + btn.dataset.view).classList.add("active");
+        if (btn.dataset.view === "entries") renderEntriesTable();
+        if (btn.dataset.view === "results") renderResults();
+        if (btn.dataset.view === "submit") renderSubmittedList();
+      });
+    });
 
-/* =========================================================
-   NAVIGATION
-   ========================================================= */
-document.querySelectorAll("nav button").forEach(btn=>{
-  btn.addEventListener("click", ()=>{
-    document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-    document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById("view-" + btn.dataset.view).classList.add("active");
-    if(btn.dataset.view === "entries") renderEntriesTable();
-    if(btn.dataset.view === "results") renderResults();
-    if(btn.dataset.view === "submit") renderSubmittedList();
-  });
-});
+    let toastTimer;
+    function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2200); }
 
-/* =========================================================
-   TOAST
-   ========================================================= */
-let toastTimer;
-function toast(msg){
-  const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>el.classList.remove("show"), 2200);
-}
+    /* SUBMISSION */
+    document.getElementById("submission-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const entry = {
+        id: uid(),
+        teamName: document.getElementById("teamName").value.trim(),
+        institution: document.getElementById("institution").value.trim(),
+        leaderName: document.getElementById("leaderName").value.trim(),
+        leaderEmail: document.getElementById("leaderEmail").value.trim(),
+        abstract: document.getElementById("abstract").value.trim(),
+        links: {
+          paper: document.getElementById("linkPaper").value.trim(),
+          slides: document.getElementById("linkSlides").value.trim(),
+          video: document.getElementById("linkVideo").value.trim(),
+          support: document.getElementById("linkSupport").value.trim()
+        },
+        supportCount: Number(document.getElementById("supportCount").value) || 0,
+        submittedAt: new Date().toISOString(),
+        scores: {},
+        juryComments: "",
+        scored: false
+      };
+      const entries = loadEntries();
+      entries.push(entry);
+      saveEntries(entries);
+      e.target.reset();
+      document.getElementById("supportCount").value = 0;
+      toast("Entry submitted successfully.");
+      renderSubmittedList();
+    });
 
-/* =========================================================
-   FILE HELPERS
-   ========================================================= */
-function fileLabel(input, tagId){
-  const tag = document.getElementById(tagId);
-  if(!input.files.length){ tag.textContent = "No file"; return; }
-  if(input.multiple){
-    tag.textContent = [...input.files].map(f=>f.name).join(", ");
-  }else{
-    tag.textContent = input.files[0].name;
-  }
-}
-["filePaper","fileSlides","fileVideo","fileSupport"].forEach(id=>{
-  const input = document.getElementById(id);
-  const tagId = "tag" + id.replace("file","");
-  input.addEventListener("change", ()=>fileLabel(input, tagId));
-});
+    function linkTag(url, label) {
+      if (!url) return `<span class="file-tag">${label}: —</span>`;
+      return `<a class="file-tag" href="${esc(url)}" target="_blank" rel="noopener">${label}: Open</a>`;
+    }
 
-function fileNames(input){
-  return [...input.files].map(f=>f.name);
-}
-
-/* =========================================================
-   SUBMISSION
-   ========================================================= */
-document.getElementById("submission-form").addEventListener("submit", e=>{
-  e.preventDefault();
-
-  const paperFiles  = fileNames(document.getElementById("filePaper"));
-  const slideFiles  = fileNames(document.getElementById("fileSlides"));
-  const videoFiles  = fileNames(document.getElementById("fileVideo"));
-  const supportFiles= fileNames(document.getElementById("fileSupport"));
-
-  if(!paperFiles.length){ toast("Please attach the paper."); return; }
-  if(!slideFiles.length){ toast("Please attach the presentation slides."); return; }
-  if(!videoFiles.length){ toast("Please attach the video presentation."); return; }
-
-  const entry = {
-    id: uid(),
-    teamName: document.getElementById("teamName").value.trim(),
-    institution: document.getElementById("institution").value.trim(),
-    leaderName: document.getElementById("leaderName").value.trim(),
-    leaderEmail: document.getElementById("leaderEmail").value.trim(),
-    abstract: document.getElementById("abstract").value.trim(),
-    files: {
-      paper: paperFiles,
-      slides: slideFiles,
-      video: videoFiles,
-      support: supportFiles
-    },
-    supportCount: Number(document.getElementById("supportCount").value) || supportFiles.length,
-    submittedAt: new Date().toISOString(),
-    scores: {},
-    juryComments: "",
-    scored: false
-  };
-
-  const entries = loadEntries();
-  entries.push(entry);
-  saveEntries(entries);
-
-  e.target.reset();
-  ["tagPaper","tagSlides","tagVideo","tagSupport"].forEach(t=>document.getElementById(t).textContent="No file");
-  document.getElementById("supportCount").value = 0;
-
-  toast("Entry submitted successfully.");
-  renderSubmittedList();
-});
-
-/* =========================================================
-   RENDER: SUBMITTED LIST (view 1)
-   ========================================================= */
-function renderSubmittedList(){
-  const entries = loadEntries().slice().reverse();
-  const box = document.getElementById("submitted-list");
-  if(!entries.length){ box.innerHTML = '<div class="empty">No submissions yet.</div>'; return; }
-
-  box.innerHTML = `
+    function renderSubmittedList() {
+      const entries = loadEntries().slice().reverse();
+      const box = document.getElementById("submitted-list");
+      if (!entries.length) { box.innerHTML = '<div class="empty">No submissions yet.</div>'; return; }
+      box.innerHTML = `
     <table>
       <thead><tr>
         <th>ID</th><th>Team / Product</th><th>Institution</th><th>Leader</th>
-        <th>Files</th><th>Submitted</th><th>Status</th>
+        <th>Links</th><th>Submitted</th><th>Status</th>
       </tr></thead>
       <tbody>
-        ${entries.map(e=>`
+        ${entries.map(e => `
           <tr>
             <td><code>${e.id}</code></td>
             <td><b>${esc(e.teamName)}</b></td>
             <td>${esc(e.institution)}</td>
             <td>${esc(e.leaderName)}<br><span style="color:var(--muted);font-size:12px">${esc(e.leaderEmail)}</span></td>
             <td>
-              <span class="file-tag">Paper: ${e.files.paper.length}</span>
-              <span class="file-tag">Slides: ${e.files.slides.length}</span>
-              <span class="file-tag">Video: ${e.files.video.length}</span>
-              <span class="file-tag">Support: ${e.files.support.length}</span>
+              ${linkTag(e.links?.paper, "Paper")}
+              ${linkTag(e.links?.slides, "Slides")}
+              ${linkTag(e.links?.video, "Video")}
+              ${linkTag(e.links?.support, "Support")}
             </td>
             <td>${new Date(e.submittedAt).toLocaleString()}</td>
             <td>${statusPill(e)}</td>
-          </tr>
-        `).join("")}
+          </tr>`).join("")}
       </tbody>
-    </table>
-  `;
-}
+    </table>`;
+    }
 
-function statusPill(e){
-  if(!isScored(e)) return '<span class="pill pending">Pending Judging</span>';
-  const m = getMedal(totalOf(e), true);
-  return `<span class="pill ${m.cls}">${m.name} · ${totalOf(e)}/30</span>`;
-}
+    function statusPill(e) {
+      if (!isScored(e)) return '<span class="pill pending">Pending Judging</span>';
+      const m = getMedal(totalOf(e), true);
+      return `<span class="pill ${m.cls}">${m.name} · ${totalOf(e)}/30</span>`;
+    }
 
-/* =========================================================
-   RENDER: ENTRIES TABLE (view 2)
-   ========================================================= */
-function renderEntriesTable(){
-  const entries = loadEntries().slice().reverse();
-  const box = document.getElementById("entries-table");
-  if(!entries.length){ box.innerHTML = '<div class="empty">No entries to judge yet.</div>'; return; }
-
-  box.innerHTML = `
+    /* ENTRIES TABLE */
+    function renderEntriesTable() {
+      const entries = loadEntries().slice().reverse();
+      const box = document.getElementById("entries-table");
+      if (!entries.length) { box.innerHTML = '<div class="empty">No entries to judge yet.</div>'; return; }
+      box.innerHTML = `
     <table>
       <thead><tr>
         <th>ID</th><th>Team / Product</th><th>Institution</th>
         <th>Support Docs</th><th>Score</th><th>Medal</th><th>Action</th>
       </tr></thead>
       <tbody>
-        ${entries.map(e=>{
-          const total = totalOf(e);
-          const m = getMedal(total, isScored(e));
-          return `
+        ${entries.map(e => {
+        const total = totalOf(e);
+        const m = getMedal(total, isScored(e));
+        return `
           <tr>
             <td><code>${e.id}</code></td>
             <td><b>${esc(e.teamName)}</b><br>
-                <span style="color:var(--muted);font-size:12px">${esc(e.abstract).slice(0,80)}${e.abstract.length>80?"…":""}</span></td>
+                <span style="color:var(--muted);font-size:12px">${esc(e.abstract).slice(0, 80)}${e.abstract.length > 80 ? "…" : ""}</span></td>
             <td>${esc(e.institution)}</td>
             <td>${e.supportCount}</td>
             <td>${isScored(e) ? `<b>${total}</b>/30` : "—"}</td>
             <td>${isScored(e) ? `<span class="pill ${m.cls}">${m.name}</span>` : '<span class="pill pending">Pending</span>'}</td>
-            <td>
-              <button class="btn small" onclick="openJudging('${e.id}')">
-                ${isScored(e) ? "Review / Edit" : "Judge"}
-              </button>
-            </td>
+            <td><button class="btn small" onclick="openJudging('${e.id}')">${isScored(e) ? "Review / Edit" : "Judge"}</button></td>
           </tr>`;
-        }).join("")}
+      }).join("")}
       </tbody>
-    </table>
-  `;
-}
+    </table>`;
+    }
 
-/* =========================================================
-   JUDGING MODAL
-   ========================================================= */
-let currentEntryId = null;
-
-function openJudging(id){
-  currentEntryId = id;
-  const entry = loadEntries().find(e=>e.id === id);
-  if(!entry) return;
-
-  document.getElementById("modalTitle").textContent = "Judging: " + entry.teamName;
-  document.getElementById("modalSub").innerHTML =
-    `<b>${esc(entry.institution)}</b> · Leader: ${esc(entry.leaderName)} · ` +
-    `Support docs: ${entry.supportCount} · Submitted ${new Date(entry.submittedAt).toLocaleString()}`;
-
-  const list = document.getElementById("criterion-list");
-  list.innerHTML = CRITERIA.map(c=>`
+    /* JUDGING MODAL */
+    let currentEntryId = null;
+    function openJudging(id) {
+      currentEntryId = id;
+      const entry = loadEntries().find(e => e.id === id);
+      if (!entry) return;
+      document.getElementById("modalTitle").textContent = "Judging: " + entry.teamName;
+      document.getElementById("modalSub").innerHTML =
+        `<b>${esc(entry.institution)}</b> · Leader: ${esc(entry.leaderName)} · Support docs: ${entry.supportCount} · Submitted ${new Date(entry.submittedAt).toLocaleString()}`;
+      const list = document.getElementById("criterion-list");
+      list.innerHTML = CRITERIA.map(c => `
     <div class="criterion">
       <h4>${c.title}</h4>
       <div class="score-row">
-        <div class="desc">
-          ${c.levels.map(l=>`<div>${esc(l)}</div>`).join("")}
-        </div>
+        <div class="desc">${c.levels.map(l => `<div>${esc(l)}</div>`).join("")}</div>
         <div class="score">
           <label>Score (0–5)</label>
-          <input type="number" min="0" max="5" step="1"
-                 data-criterion="${c.id}"
-                 value="${entry.scores?.[c.id] ?? ""}"
-                 oninput="updateTotalPreview()" />
+          <input type="number" min="0" max="5" step="1" data-criterion="${c.id}" value="${entry.scores?.[c.id] ?? ""}" oninput="updateTotalPreview()" />
         </div>
       </div>
-    </div>
-  `).join("");
+    </div>`).join("");
+      document.getElementById("juryComments").value = entry.juryComments || "";
+      document.getElementById("modalBackdrop").classList.add("open");
+      updateTotalPreview();
+    }
+    function closeJudging() { document.getElementById("modalBackdrop").classList.remove("open"); currentEntryId = null; }
+    document.getElementById("closeModal").addEventListener("click", closeJudging);
+    document.getElementById("cancelScore").addEventListener("click", closeJudging);
 
-  document.getElementById("juryComments").value = entry.juryComments || "";
-  document.getElementById("modalBackdrop").classList.add("open");
-  updateTotalPreview();
-}
+    function collectScores() {
+      const scores = {};
+      document.querySelectorAll('#criterion-list input[data-criterion]').forEach(inp => {
+        let v = parseInt(inp.value, 10); if (isNaN(v)) v = 0;
+        v = Math.max(0, Math.min(5, v));
+        inp.value = v;
+        scores[inp.dataset.criterion] = v;
+      });
+      return scores;
+    }
 
-function closeJudging(){
-  document.getElementById("modalBackdrop").classList.remove("open");
-  currentEntryId = null;
-}
-document.getElementById("closeModal").addEventListener("click", closeJudging);
-document.getElementById("cancelScore").addEventListener("click", closeJudging);
+    function updateTotalPreview() {
+      const scores = collectScores();
+      const total = CRITERIA.reduce((s, c) => s + (scores[c.id] || 0), 0);
+      document.getElementById("totalScore").textContent = total;
+      const pill = document.getElementById("medalPreview");
+      const m = getMedal(total, true);
+      pill.className = "pill " + m.cls;
+      pill.textContent = `${m.name} medal · ${total}/30`;
+    }
 
-function collectScores(){
-  const scores = {};
-  document.querySelectorAll('#criterion-list input[data-criterion]').forEach(inp=>{
-    let v = parseInt(inp.value, 10);
-    if(isNaN(v)) v = 0;
-    v = Math.max(0, Math.min(5, v));
-    inp.value = v;
-    scores[inp.dataset.criterion] = v;
-  });
-  return scores;
-}
+    document.getElementById("saveScore").addEventListener("click", () => {
+      const entries = loadEntries();
+      const entry = entries.find(e => e.id === currentEntryId);
+      if (!entry) { toast("Entry not found."); return; }
+      entry.scores = collectScores();
+      entry.juryComments = document.getElementById("juryComments").value.trim();
+      entry.scored = true;
+      entry.judgedAt = new Date().toISOString();
+      saveEntries(entries);
+      closeJudging();
+      renderEntriesTable();
+      toast("Score saved.");
+    });
 
-function updateTotalPreview(){
-  const scores = collectScores();
-  const total = CRITERIA.reduce((s,c)=> s + (scores[c.id]||0), 0);
-  document.getElementById("totalScore").textContent = total;
+    /* RESULTS */
+    function renderResults() {
+      const entries = loadEntries().slice().reverse();
+      const scored = entries.filter(isScored);
+      const counts = { Gold: 0, Silver: 0, Bronze: 0, Merit: 0, Pending: 0 };
+      scored.forEach(e => counts[getMedal(totalOf(e), true).name]++);
+      counts.Pending = entries.length - scored.length;
 
-  const pill = document.getElementById("medalPreview");
-  const m = getMedal(total, true);
-  pill.className = "pill " + m.cls;
-  pill.textContent = `${m.name} medal · ${total}/30`;
-}
-
-document.getElementById("saveScore").addEventListener("click", ()=>{
-  const entries = loadEntries();
-  const entry = entries.find(e=>e.id === currentEntryId);
-  if(!entry){ toast("Entry not found."); return; }
-
-  entry.scores = collectScores();
-  entry.juryComments = document.getElementById("juryComments").value.trim();
-  entry.scored = true;
-  entry.judgedAt = new Date().toISOString();
-
-  saveEntries(entries);
-  closeJudging();
-  renderEntriesTable();
-  toast("Score saved.");
-});
-
-/* =========================================================
-   RENDER: RESULTS (view 3)
-   ========================================================= */
-function renderResults(){
-  const entries = loadEntries().slice().reverse();
-
-  const scored = entries.filter(isScored);
-  const counts = { Gold:0, Silver:0, Bronze:0, Merit:0, Pending:0 };
-  scored.forEach(e=> counts[getMedal(totalOf(e), true).name]++ );
-  counts.Pending = entries.length - scored.length;
-
-  document.getElementById("medal-summary").innerHTML = `
+      document.getElementById("medal-summary").innerHTML = `
     <div class="medal-card"><div class="label">Total Entries</div><div class="count">${entries.length}</div></div>
     <div class="medal-card"><div class="label">Gold</div><div class="count">${counts.Gold}</div></div>
     <div class="medal-card"><div class="label">Silver</div><div class="count">${counts.Silver}</div></div>
     <div class="medal-card"><div class="label">Bronze</div><div class="count">${counts.Bronze}</div></div>
     <div class="medal-card"><div class="label">Merit</div><div class="count">${counts.Merit}</div></div>
-    <div class="medal-card"><div class="label">Pending</div><div class="count">${counts.Pending}</div></div>
-  `;
+    <div class="medal-card"><div class="label">Pending</div><div class="count">${counts.Pending}</div></div>`;
 
-  const box = document.getElementById("results-table");
-  if(!entries.length){ box.innerHTML = '<div class="empty">No entries yet.</div>'; return; }
-
-  const sorted = entries.slice().sort((a,b)=> totalOf(b) - totalOf(a));
-
-  box.innerHTML = `
+      const box = document.getElementById("results-table");
+      if (!entries.length) { box.innerHTML = '<div class="empty">No entries yet.</div>'; return; }
+      const sorted = entries.slice().sort((a, b) => totalOf(b) - totalOf(a));
+      box.innerHTML = `
     <table>
       <thead><tr>
         <th>Rank</th><th>ID</th><th>Team / Product</th><th>Institution</th>
         <th>Total</th><th>Medal</th><th>Jury Comments</th><th>Scored At</th>
       </tr></thead>
       <tbody>
-        ${sorted.map((e,i)=>{
-          const total = totalOf(e);
-          const m = getMedal(total, isScored(e));
-          return `
+        ${sorted.map((e, i) => {
+        const total = totalOf(e);
+        const m = getMedal(total, isScored(e));
+        return `
           <tr>
-            <td>${i+1}</td>
+            <td>${i + 1}</td>
             <td><code>${e.id}</code></td>
             <td><b>${esc(e.teamName)}</b></td>
             <td>${esc(e.institution)}</td>
@@ -722,84 +916,55 @@ function renderResults(){
             <td style="max-width:260px">${esc(e.juryComments || "")}</td>
             <td>${e.judgedAt ? new Date(e.judgedAt).toLocaleString() : "—"}</td>
           </tr>`;
-        }).join("")}
+      }).join("")}
       </tbody>
-    </table>
-  `;
-}
+    </table>`;
+    }
 
-/* Export JSON */
-document.getElementById("exportJson").addEventListener("click", ()=>{
-  const entries = loadEntries();
-  const blob = new Blob([JSON.stringify(entries, null, 2)], { type:"application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "IGI2025-results.json";
-  a.click();
-  URL.revokeObjectURL(url);
-  toast("Exported results.json");
-});
+    document.getElementById("exportJson").addEventListener("click", () => {
+      const entries = loadEntries();
+      const blob = new Blob([JSON.stringify(entries, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "IGI2025-results.json"; a.click();
+      URL.revokeObjectURL(url);
+      toast("Exported results.json");
+    });
 
-/* Reset all data */
-document.getElementById("resetAll").addEventListener("click", ()=>{
-  if(!confirm("Delete ALL entries and scores? This cannot be undone.")) return;
-  localStorage.removeItem(STORAGE_KEY);
-  toast("All data cleared.");
-  renderSubmittedList();
-  renderEntriesTable();
-  renderResults();
-});
+    document.getElementById("resetAll").addEventListener("click", () => {
+      if (!confirm("Delete ALL entries and scores? This cannot be undone.")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      toast("All data cleared.");
+      renderSubmittedList(); renderEntriesTable(); renderResults();
+    });
 
-/* =========================================================
-   RENDER: RUBRIC TABLE (view 4)
-   ========================================================= */
-function renderRubricTable(){
-  document.getElementById("rubric-table").innerHTML = `
+    /* RUBRIC */
+    function renderRubricTable() {
+      document.getElementById("rubric-table").innerHTML = `
     <table>
-      <thead><tr>
-        <th>No.</th><th>Criteria</th><th>0–1 points</th><th>2–3 points</th><th>4–5 points</th>
-      </tr></thead>
+      <thead><tr><th>No.</th><th>Criteria</th><th>0–1 points</th><th>2–3 points</th><th>4–5 points</th></tr></thead>
       <tbody>
-        ${CRITERIA.map((c,i)=>`
+        ${CRITERIA.map((c, i) => `
           <tr>
-            <td><b>${i+1}</b></td>
-            <td><b>${esc(c.title.replace(/^\d+\.\s*/,""))}</b></td>
+            <td><b>${i + 1}</b></td>
+            <td><b>${esc(c.title.replace(/^\d+\.\s*/, ""))}</b></td>
             <td>${esc(c.levels[0])}</td>
             <td>${esc(c.levels[1])}</td>
             <td>${esc(c.levels[2])}</td>
-          </tr>
-        `).join("")}
-        <tr>
-          <td><b>7</b></td>
-          <td><b>Jury Comments (if any)</b></td>
-          <td colspan="3">Qualitative feedback recorded by the committee (not scored).</td>
-        </tr>
+          </tr>`).join("")}
+        <tr><td><b>7</b></td><td><b>Jury Comments (if any)</b></td><td colspan="3">Qualitative feedback recorded by the committee (not scored).</td></tr>
       </tbody>
     </table>
     <div class="rubric-box" style="margin-top:16px">
       <b>Medal thresholds:</b> Gold ≥ 26 · Silver ≥ 21 · Bronze ≥ 16 · Merit &lt; 16 (total out of 30).
-      Thresholds can be adjusted in the <code>MEDALS</code> array in the source code.
-    </div>
-  `;
-}
+    </div>`;
+    }
 
-/* =========================================================
-   UTILITY
-   ========================================================= */
-function esc(s){
-  return String(s ?? "")
-    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-}
-
-/* =========================================================
-   INIT
-   ========================================================= */
-renderSubmittedList();
-renderEntriesTable();
-renderResults();
-renderRubricTable();
-</script>
+    renderSubmittedList();
+    renderEntriesTable();
+    renderResults();
+    renderRubricTable();
+  </script>
 </body>
+
 </html>
