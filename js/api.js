@@ -53,7 +53,7 @@ function getMedal(total, scored) { if (!scored) return { name: "Not scored", cls
 function totalOf(e) { const s = e.scores || {}; return CRITERIA.reduce((sum, c) => sum + (Number(s[c.id]) || 0), 0); }
 
 let toastTimer;
-function toast(msg) { const el = document.getElementById("toast"); if (!el) return; el.textContent = msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2200); }
+function toast(msg) { const el = document.getElementById("toast"); if (!el) return; el.textContent = msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2500); }
 
 function setConn(online, text) {
     const el = document.getElementById("connStatus");
@@ -62,18 +62,24 @@ function setConn(online, text) {
     el.textContent = text || (online ? "Connected to Google Sheets" : "Offline (local only)");
 }
 
-async function apiGet() {
-    if (!WEB_APP_URL || WEB_APP_URL.includes("PASTE_YOUR")) return null;
+// READ via GET
+async function apiRead() {
     try {
-        const r = await fetch(WEB_APP_URL + "?t=" + Date.now(), { method: "GET" });
-        if (!r.ok) throw new Error("GET failed");
-        return await r.json();
-    } catch (e) { console.warn("API GET error", e); return null; }
+        const url = WEB_APP_URL + "?_=" + Date.now();
+        const r = await fetch(url, { method: "GET", cache: "no-store" });
+        if (!r.ok) throw new Error("GET " + r.status);
+        const data = await r.json();
+        setConn(true, "Connected to Google Sheets");
+        return data;
+    } catch (e) {
+        console.warn("Read failed", e);
+        setConn(false, "Offline (local only)");
+        return null;
+    }
 }
 
-// IMPORTANT: no-cors is required for Google Apps Script POST from browser
-async function apiPost(payload) {
-    if (!WEB_APP_URL || WEB_APP_URL.includes("PASTE_YOUR")) return false;
+// WRITE via POST (no-cors)
+async function apiWrite(payload) {
     try {
         await fetch(WEB_APP_URL, {
             method: "POST",
@@ -82,20 +88,25 @@ async function apiPost(payload) {
             body: JSON.stringify(payload)
         });
         return true;
-    } catch (e) { console.warn("API POST error", e); return false; }
+    } catch (e) {
+        console.warn("Write failed", e);
+        return false;
+    }
 }
+
+async function apiAdd(entry) { return apiWrite({ action: "add", entry }); }
+async function apiUpdate(body) { return apiWrite(body); }
+async function apiDelete(id) { return apiWrite({ action: "delete", id }); }
 
 function saveLocal(entries) { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); }
 function loadLocal() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch (e) { return []; } }
 
 async function fetchSharedEntries() {
     setConn(false, "Syncing…");
-    const remote = await apiGet();
+    const remote = await apiRead();
     if (remote && Array.isArray(remote)) {
         saveLocal(remote);
-        setConn(true, "Connected to Google Sheets");
         return remote;
     }
-    setConn(false, "Offline (local only)");
     return loadLocal();
 }

@@ -35,12 +35,25 @@ document.getElementById("submission-form").addEventListener("submit", async e =>
         submittedAt: new Date().toISOString(),
         scores: {}, juryComments: "", scored: false, judgedAt: "", judgedBy: ""
     };
-    const ok = await apiPost({ action: "add", entry });
-    e.target.reset();
-    document.getElementById("supportCount").value = 0;
-    toast(ok ? "Submitted. Syncing..." : "Saved locally (offline).");
-    await new Promise(r => setTimeout(r, 1500));
-    await refreshData();
+
+    toast("Saving to Google Sheets...");
+    await apiAdd(entry);
+    await new Promise(r => setTimeout(r, 2000));
+
+    const fresh = await fetchSharedEntries();
+    const found = fresh.find(x => x.id === entry.id);
+    if (found) {
+        entries = fresh;
+        e.target.reset();
+        document.getElementById("supportCount").value = 0;
+        renderAll();
+        toast("Saved to Google Sheets ✅");
+    } else {
+        entries.push(entry);
+        saveLocal(entries);
+        renderAll();
+        toast("Saved locally only — check Sheet tab name / deployment access.");
+    }
 });
 
 function linkTag(url, label) {
@@ -102,7 +115,10 @@ function renderEntriesTable() {
             <td>${e.scored ? `<b>${total}</b>/30` : "—"}</td>
             <td>${e.scored ? `<span class="pill ${m.cls}">${m.name}</span>` : '<span class="pill pending">Pending</span>'}</td>
             <td>${esc(e.judgedBy || "—")}</td>
-            <td><button class="btn small" onclick="openJudging('${e.id}')">${e.scored ? "Review / Edit" : "Judge"}</button></td>
+            <td>
+              <button class="btn small" onclick="openJudging('${e.id}')">${e.scored ? "Review / Edit" : "Judge"}</button>
+              <button class="btn small danger" onclick="deleteEntry('${e.id}')">Delete</button>
+            </td>
           </tr>`;
     }).join("")}
       </tbody>
@@ -132,7 +148,11 @@ function openJudging(id) {
     updateTotalPreview();
 }
 
-function closeJudging() { document.getElementById("modalBackdrop").classList.remove("open"); currentEntryId = null; }
+function closeJudging() {
+    document.getElementById("modalBackdrop").classList.remove("open");
+    currentEntryId = null;
+}
+
 document.getElementById("closeModal").addEventListener("click", closeJudging);
 document.getElementById("cancelScore").addEventListener("click", closeJudging);
 
@@ -160,22 +180,33 @@ function updateTotalPreview() {
 document.getElementById("saveScore").addEventListener("click", async () => {
     const entry = entries.find(e => e.id === currentEntryId);
     if (!entry) { toast("Entry not found."); return; }
-    entry.scores = collectScores();
-    entry.juryComments = document.getElementById("juryComments").value.trim();
-    entry.judgedBy = document.getElementById("judgeName").value.trim();
-    entry.scored = true;
-    entry.judgedAt = new Date().toISOString();
 
-    await apiPost({
-        action: "update", id: entry.id, scores: entry.scores,
-        juryComments: entry.juryComments, scored: entry.scored,
-        judgedAt: entry.judgedAt, judgedBy: entry.judgedBy
-    });
+    const payload = {
+        action: "update",
+        id: entry.id,
+        scores: collectScores(),
+        juryComments: document.getElementById("juryComments").value.trim(),
+        scored: true,
+        judgedAt: new Date().toISOString(),
+        judgedBy: document.getElementById("judgeName").value.trim()
+    };
+
     closeJudging();
-    toast("Score saved. Syncing...");
+    toast("Saving score...");
+    await apiUpdate(payload);
     await new Promise(r => setTimeout(r, 1500));
     await refreshData();
+    toast("Score saved.");
 });
+
+async function deleteEntry(id) {
+    if (!confirm("Delete this entry permanently?")) return;
+    toast("Deleting...");
+    await apiDelete(id);
+    await new Promise(r => setTimeout(r, 1500));
+    await refreshData();
+    toast("Deleted.");
+}
 
 function renderRubricTable() {
     document.getElementById("rubric-table").innerHTML = `
@@ -190,8 +221,12 @@ function renderRubricTable() {
             <td>${esc(c.levels[1])}</td>
             <td>${esc(c.levels[2])}</td>
           </tr>`).join("")}
+        <tr><td><b>7</b></td><td><b>Jury Comments (if any)</b></td><td colspan="3">Qualitative feedback recorded by the committee (not scored).</td></tr>
       </tbody>
-    </table>`;
+    </table>
+    <div class="rubric-box" style="margin-top:16px">
+      <b>Medal thresholds:</b> Gold ≥ 26 · Silver ≥ 21 · Bronze ≥ 16 · Merit &lt; 16 (total out of 30).
+    </div>`;
 }
 
 function renderAll() {
@@ -200,4 +235,5 @@ function renderAll() {
     renderRubricTable();
 }
 
+// initial load
 refreshData();
