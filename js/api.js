@@ -1,4 +1,4 @@
-const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw4IXEms5gpX0nRk7NVRNLE_vbPX1ZkP4Q8eQwA5QMpFb8ZecclyZxN7iZaOQVxzeRcdw/exec";
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz_uXZYSRZugse0_KSwd6eVy8ZH2feAakbSzFdp2nePcDuK6tPktT5GVW6y6PzIRb0/exec";
 const STORAGE_KEY = "igi2025_entries_v1";
 
 const CRITERIA = [
