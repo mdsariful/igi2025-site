@@ -4,95 +4,155 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IGI 2025 – International Grand Innovatex Challenges | Judging Portal</title>
+  <title>IGIIDeation 2025 – International Grand Invention, Innovation &amp; Design Expo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #0b1f5c;
-      --blue: #1e3a8a;
-      --accent: #00a3c4;
-      --gold: #d4af37;
-      --silver: #9aa4b2;
-      --bronze: #b06a3b;
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #12203a;
-      --muted: #5b6b85;
-      --border: #dbe4f0;
-      --danger: #c0392b;
-      --ok: #1e8e5a;
+      --navy: #0a1f44;
+      --navy-2: #12306b;
+      --blue: #1d4ed8;
+      --accent: #0ea5b7;
+      --gold: #c9a227;
+      --silver: #8b95a5;
+      --bronze: #a8663a;
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --text: #0f1b33;
+      --muted: #5a6b85;
+      --border: #dde5f0;
+      --border-strong: #c7d4e6;
+      --danger: #b42318;
+      --ok: #067647;
+      --shadow: 0 1px 2px rgba(10, 31, 68, .06), 0 8px 24px rgba(10, 31, 68, .06);
+      --radius: 14px;
     }
 
     * {
       box-sizing: border-box
     }
 
+    html,
     body {
       margin: 0;
-      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text)
+      padding: 0
     }
 
+    body {
+      font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none
+    }
+
+    a:hover {
+      text-decoration: underline
+    }
+
+    /* HEADER */
     header {
-      background: linear-gradient(120deg, var(--navy), var(--blue) 60%, var(--accent));
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 65%, #0b4a6f 100%);
       color: #fff;
-      padding: 22px 28px;
+      padding: 26px 32px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px
+      gap: 16px;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px
+    }
+
+    .crest {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      flex: none;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .28);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: .5px;
     }
 
     header h1 {
       margin: 0;
-      font-size: 20px;
-      letter-spacing: .5px
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: .2px
     }
 
     header p {
-      margin: 2px 0 0;
+      margin: 3px 0 0;
       font-size: 12.5px;
-      opacity: .85;
+      opacity: .82;
       font-style: italic
     }
 
     .badge {
-      background: rgba(255, 255, 255, .15);
-      border: 1px solid rgba(255, 255, 255, .35);
-      padding: 6px 12px;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .3);
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 12px
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .4px;
     }
 
+    /* NAV */
     nav {
       display: flex;
-      gap: 6px;
-      padding: 12px 28px;
-      background: #fff;
+      gap: 8px;
+      padding: 14px 32px;
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
-      flex-wrap: wrap
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
 
     nav button {
       border: 1px solid var(--border);
-      background: #fff;
-      color: var(--blue);
-      padding: 9px 16px;
-      border-radius: 8px;
+      background: var(--surface);
+      color: var(--navy-2);
+      padding: 10px 16px;
+      border-radius: 10px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 13.5px
+      font-size: 13.5px;
+      font-family: inherit;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+
+    nav button:hover {
+      background: #f1f5fc;
+      border-color: var(--border-strong)
     }
 
     nav button.active {
-      background: var(--blue);
+      background: var(--navy-2);
       color: #fff;
-      border-color: var(--blue)
+      border-color: var(--navy-2)
     }
 
+    /* LAYOUT */
     main {
-      padding: 24px 28px;
+      padding: 28px 32px;
       max-width: 1400px;
       margin: 0 auto
     }
@@ -106,29 +166,40 @@
     }
 
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 10px rgba(11, 31, 92, .05)
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
     }
 
     .card h2 {
       margin: 0 0 4px;
       font-size: 17px;
+      font-weight: 700;
       color: var(--navy)
     }
 
     .card .sub {
       color: var(--muted);
       font-size: 13px;
-      margin-bottom: 16px
+      margin-bottom: 20px
     }
 
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      margin: 22px 0 12px;
+    }
+
+    /* FORM */
     .grid {
       display: grid;
-      gap: 14px
+      gap: 16px
     }
 
     .grid.two {
@@ -143,8 +214,13 @@
       display: block;
       font-size: 12.5px;
       font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 5px
+      color: var(--navy-2);
+      margin-bottom: 6px
+    }
+
+    .req {
+      color: var(--danger);
+      margin-left: 2px
     }
 
     input[type=text],
@@ -154,56 +230,79 @@
     select,
     textarea {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      padding: 11px 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
       font-size: 14px;
       font-family: inherit;
       background: #fff;
       color: var(--text);
+      transition: border-color .15s, box-shadow .15s;
     }
 
     textarea {
-      min-height: 80px;
+      min-height: 90px;
       resize: vertical
     }
 
     input:focus,
     select:focus,
     textarea:focus {
-      outline: 2px solid rgba(0, 163, 196, .35);
-      border-color: var(--accent)
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(14, 165, 183, .18);
     }
 
+    input::placeholder,
+    textarea::placeholder {
+      color: #9aa8bd
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px
+    }
+
+    /* BUTTONS */
     .btn {
-      background: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--navy-2);
       color: #fff;
       border: none;
       padding: 11px 20px;
-      border-radius: 9px;
-      font-weight: 700;
+      border-radius: 10px;
+      font-weight: 600;
       cursor: pointer;
-      font-size: 14px
+      font-size: 14px;
+      font-family: inherit;
+      transition: filter .15s, transform .05s;
     }
 
     .btn:hover {
-      filter: brightness(1.08)
+      filter: brightness(1.1)
+    }
+
+    .btn:active {
+      transform: translateY(1px)
     }
 
     .btn.ghost {
       background: #fff;
-      color: var(--blue);
-      border: 1px solid var(--border)
+      color: var(--navy-2);
+      border: 1px solid var(--border-strong)
+    }
+
+    .btn.ghost:hover {
+      background: #f1f5fc;
+      filter: none
     }
 
     .btn.danger {
       background: var(--danger)
-    }
-
-    .btn.small {
-      padding: 6px 12px;
-      font-size: 12.5px;
-      border-radius: 7px
     }
 
     .btn.gold {
@@ -211,11 +310,22 @@
       color: #2b2200
     }
 
+    .btn.small {
+      padding: 7px 13px;
+      font-size: 12.5px;
+      border-radius: 8px
+    }
+
     .row {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
       align-items: center
+    }
+
+    /* TABLES */
+    .table-wrap {
+      overflow-x: auto
     }
 
     table {
@@ -226,7 +336,7 @@
 
     th,
     td {
-      padding: 10px 12px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border);
       text-align: left;
       vertical-align: top
@@ -235,27 +345,40 @@
     th {
       background: #f8fafd;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: .4px
+      letter-spacing: .5px;
+      white-space: nowrap;
     }
 
-    tr:hover td {
+    tbody tr:hover td {
       background: #fafcff
     }
 
+    code {
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 12px;
+      background: #eef3fb;
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: var(--navy-2);
+    }
+
+    /* PILLS */
     .pill {
       display: inline-block;
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: .3px
+      letter-spacing: .3px;
+      white-space: nowrap;
     }
 
     .pill.pending {
       background: #eef2f8;
-      color: #5b6b85
+      color: #5a6b85
     }
 
     .pill.scored {
@@ -290,38 +413,39 @@
     .empty {
       color: var(--muted);
       font-size: 13.5px;
-      padding: 14px 0;
+      padding: 18px 0;
       font-style: italic
     }
 
     .rubric-box {
       background: #f8fafd;
-      border: 1px dashed var(--border);
+      border: 1px dashed var(--border-strong);
       border-radius: 10px;
       padding: 12px 14px;
       font-size: 12.5px;
       color: var(--muted);
-      margin-bottom: 12px;
-      line-height: 1.5
+      line-height: 1.55;
     }
 
+    /* CRITERION */
     .criterion {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 18px;
       margin-bottom: 14px;
       background: #fff
     }
 
     .criterion h4 {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       font-size: 14.5px;
+      font-weight: 700;
       color: var(--navy)
     }
 
     .score-row {
       display: flex;
-      gap: 14px;
+      gap: 18px;
       align-items: flex-start;
       flex-wrap: wrap
     }
@@ -332,58 +456,77 @@
     }
 
     .score-row .score {
-      width: 130px
+      width: 140px
     }
 
     .desc div {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
-      margin: 4px 0
+      margin: 5px 0
     }
 
     .desc b {
       color: var(--text)
     }
 
+    /* TOTAL BAR */
     .total-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
       background: linear-gradient(90deg, #f8fafd, #eef4ff);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px 18px;
-      margin-top: 6px
+      padding: 16px 20px;
+      margin-top: 8px;
+    }
+
+    .total-bar .label {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .5px
     }
 
     .total-bar .big {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 800;
-      color: var(--navy)
+      color: var(--navy);
+      line-height: 1.1
     }
 
+    /* LINK TAGS */
     .file-tag {
       display: inline-block;
       background: #eef4ff;
       border: 1px solid #cfe0ff;
       color: var(--blue);
       font-size: 12px;
-      padding: 3px 9px;
-      border-radius: 6px;
+      padding: 4px 10px;
+      border-radius: 7px;
       margin: 2px 4px 2px 0;
       text-decoration: none;
-      word-break: break-all
+      word-break: break-all;
+      font-weight: 600;
     }
 
+    .file-tag:hover {
+      background: #e0ecff;
+      text-decoration: none
+    }
+
+    /* MODAL */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(11, 31, 92, .45);
+      background: rgba(10, 31, 68, .5);
+      backdrop-filter: blur(2px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 1000
+      z-index: 1000;
     }
 
     .modal-backdrop.open {
@@ -393,35 +536,40 @@
     .modal {
       background: #fff;
       border-radius: 16px;
-      max-width: 900px;
+      max-width: 920px;
       width: 100%;
       max-height: 90vh;
       overflow: auto;
-      padding: 24px
+      padding: 26px;
+      box-shadow: 0 20px 60px rgba(10, 31, 68, .3);
     }
 
+    /* TOAST */
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: 24px;
+      right: 24px;
       background: var(--navy);
       color: #fff;
-      padding: 12px 18px;
+      padding: 13px 20px;
       border-radius: 10px;
       font-size: 13.5px;
+      font-weight: 500;
       opacity: 0;
       transition: opacity .25s;
       pointer-events: none;
-      z-index: 2000
+      z-index: 2000;
+      box-shadow: 0 8px 24px rgba(10, 31, 68, .3);
     }
 
     .toast.show {
       opacity: 1
     }
 
+    /* MEDAL SUMMARY */
     .medal-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 14px
     }
 
@@ -429,22 +577,26 @@
       border-radius: 14px;
       padding: 18px;
       border: 1px solid var(--border);
-      background: #fff
+      background: #fff;
+      box-shadow: var(--shadow);
     }
 
     .medal-card .count {
       font-size: 30px;
       font-weight: 800;
-      color: var(--navy)
+      color: var(--navy);
+      line-height: 1.1
     }
 
     .medal-card .label {
-      font-size: 12.5px;
+      font-size: 11.5px;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: .5px
+      letter-spacing: .5px;
+      margin-top: 4px
     }
 
+    /* PRINT */
     @media print {
 
       header,
@@ -453,13 +605,38 @@
         display: none !important
       }
 
+      body {
+        background: #fff
+      }
+
       main {
-        padding: 0
+        padding: 0;
+        max-width: none
       }
 
       .card {
         box-shadow: none;
-        break-inside: avoid
+        border: none;
+        padding: 0;
+        margin: 0
+      }
+
+      .medal-strip {
+        margin-bottom: 16px
+      }
+    }
+
+    @media (max-width:640px) {
+      header {
+        padding: 20px
+      }
+
+      nav {
+        padding: 12px 20px
+      }
+
+      main {
+        padding: 20px
       }
     }
   </style>
@@ -468,17 +645,20 @@
 <body>
 
   <header>
-    <div>
-      <h1>IGI 2025 · International Grand Innovatex Challenges</h1>
-      <p>Revolutionizing Ideas for Pioneering the Future</p>
+    <div class="brand">
+      <div class="crest">IGI</div>
+      <div>
+        <h1>IGIIDeation 2025 · International Grand Invention, Innovation &amp; Design Expo</h1>
+        <p>Revolutionizing Ideas for Pioneering the Future</p>
+      </div>
     </div>
     <div class="badge">Judging Portal</div>
   </header>
 
   <nav>
-    <button class="active" data-view="submit">1. Participant Submission</button>
-    <button data-view="entries">2. Entries &amp; Judging</button>
-    <button data-view="results">3. Results &amp; Medals</button>
+    <button class="active" data-view="submit">1 · Participant Submission</button>
+    <button data-view="entries">2 · Entries &amp; Judging</button>
+    <button data-view="results">3 · Results &amp; Medals</button>
     <button data-view="rubric">Rubric Reference</button>
   </nav>
 
@@ -488,48 +668,47 @@
     <section id="view-submit" class="view active">
       <div class="card">
         <h2>Participant Submission Form</h2>
-        <div class="sub">Paste Google Drive links for the paper, presentation slides, video presentation and supporting
-          documents (copyright, publication, patent, LOI, etc.).</div>
+        <div class="sub">Provide Google Drive links for the paper, presentation slides, video presentation and
+          supporting documents (copyright, publication, patent, LOI, etc.).</div>
 
         <form id="submission-form">
+          <div class="section-title">Team Information</div>
           <div class="grid two">
             <div>
-              <label>Team / Product Name *</label>
+              <label>Team / Product Name <span class="req">*</span></label>
               <input type="text" id="teamName" required placeholder="e.g. AquaPure" />
             </div>
             <div>
-              <label>Institution / Organization *</label>
+              <label>Institution / Organization <span class="req">*</span></label>
               <input type="text" id="institution" required placeholder="e.g. Universiti Teknologi Malaysia" />
             </div>
             <div>
-              <label>Team Leader Name *</label>
+              <label>Team Leader Name <span class="req">*</span></label>
               <input type="text" id="leaderName" required />
             </div>
             <div>
-              <label>Team Leader Email *</label>
+              <label>Team Leader Email <span class="req">*</span></label>
               <input type="email" id="leaderEmail" required />
             </div>
           </div>
 
-          <div style="margin-top:14px">
+          <div style="margin-top:16px">
             <label>Short Abstract / Description</label>
             <textarea id="abstract" placeholder="Briefly describe the innovation..."></textarea>
           </div>
 
-          <div class="grid two" style="margin-top:14px">
+          <div class="section-title">Submission Links</div>
+          <div class="grid two">
             <div>
-              <label>Paper Link (Google Drive / PDF) *</label>
+              <label>Paper Link (Google Drive / PDF) <span class="req">*</span></label>
               <input type="url" id="linkPaper" required placeholder="https://drive.google.com/..." />
             </div>
             <div>
-              <label>Presentation Slides Link (PPT/PDF) *</label>
+              <label>Presentation Slides Link (PPT/PDF) <span class="req">*</span></label>
               <input type="url" id="linkSlides" required placeholder="https://drive.google.com/..." />
             </div>
-          </div>
-
-          <div class="grid two" style="margin-top:14px">
             <div>
-              <label>Video Presentation Link (≤ 5 min) *</label>
+              <label>Video Presentation Link (≤ 5 min) <span class="req">*</span></label>
               <input type="url" id="linkVideo" required placeholder="https://drive.google.com/..." />
             </div>
             <div>
@@ -538,20 +717,17 @@
             </div>
           </div>
 
-          <div class="grid two" style="margin-top:14px">
+          <div class="grid two" style="margin-top:16px">
             <div>
               <label>Number of Supporting Documents</label>
               <input type="number" id="supportCount" min="0" value="0" />
+              <div class="hint">Rubric #6: 0 = no related documents · 1 = only ONE document · 2+ = many remarkable
+                achievements.</div>
             </div>
-            <div>
-              <div class="rubric-box" style="margin-top:22px">
-                Rubric #6: <b>0</b> = no related documents · <b>1</b> = only ONE document ·
-                <b>2+</b> = many remarkable achievements.
-              </div>
-            </div>
+            <div></div>
           </div>
 
-          <div class="row" style="margin-top:18px">
+          <div class="row" style="margin-top:22px">
             <button type="submit" class="btn">Submit Entry</button>
             <button type="reset" class="btn ghost">Reset</button>
           </div>
@@ -561,7 +737,7 @@
       <div class="card">
         <h2>Submitted Entries</h2>
         <div class="sub">Newest submissions appear here. Go to <b>Entries &amp; Judging</b> to score them.</div>
-        <div id="submitted-list"></div>
+        <div id="submitted-list" class="table-wrap"></div>
       </div>
     </section>
 
@@ -570,7 +746,7 @@
       <div class="card">
         <h2>Entries &amp; Committee Judging</h2>
         <div class="sub">Select an entry to open the rubric scoring sheet.</div>
-        <div id="entries-table"></div>
+        <div id="entries-table" class="table-wrap"></div>
       </div>
     </section>
 
@@ -580,25 +756,25 @@
         <h2>Results &amp; Medal Awards</h2>
         <div class="sub">Medals are computed automatically from the committee's rubric scores.</div>
 
-        <div class="medal-strip" id="medal-summary" style="margin-bottom:18px"></div>
+        <div class="medal-strip" id="medal-summary" style="margin-bottom:20px"></div>
 
-        <div class="row no-print" style="margin-bottom:14px">
+        <div class="row no-print" style="margin-bottom:16px">
           <button class="btn ghost" onclick="window.print()">Print / Save as PDF</button>
           <button class="btn ghost" id="exportJson">Export Results (JSON)</button>
           <button class="btn danger" id="resetAll">Reset All Data</button>
         </div>
 
-        <div id="results-table"></div>
+        <div id="results-table" class="table-wrap"></div>
       </div>
     </section>
 
     <!-- VIEW 4: RUBRIC -->
     <section id="view-rubric" class="view">
       <div class="card">
-        <h2>Official Rubric – IGI 2025</h2>
+        <h2>Official Rubric – IGIIDeation 2025</h2>
         <div class="sub">Total possible score: 30 points (6 scored criteria × 5 points). Jury Comments are recorded but
           not scored.</div>
-        <div id="rubric-table"></div>
+        <div id="rubric-table" class="table-wrap"></div>
       </div>
     </section>
 
@@ -611,7 +787,7 @@
         <h2 id="modalTitle" style="margin:0;font-size:18px;color:var(--navy)">Judging Entry</h2>
         <button class="btn ghost small" id="closeModal">Close</button>
       </div>
-      <div class="sub" id="modalSub" style="color:var(--muted);font-size:13px;margin-bottom:16px"></div>
+      <div class="sub" id="modalSub" style="color:var(--muted);font-size:13px;margin-bottom:18px"></div>
 
       <div id="criterion-list"></div>
 
@@ -622,13 +798,13 @@
 
       <div class="total-bar">
         <div>
-          <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Total Score</div>
+          <div class="label">Total Score</div>
           <div class="big"><span id="totalScore">0</span> / 30</div>
         </div>
         <div id="medalPreview" class="pill pending">Not scored yet</div>
       </div>
 
-      <div class="row" style="margin-top:18px">
+      <div class="row" style="margin-top:20px">
         <button class="btn gold" id="saveScore">Save Score</button>
         <button class="btn ghost" id="cancelScore">Cancel</button>
       </div>
@@ -709,7 +885,6 @@
     let toastTimer;
     function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2200); }
 
-    /* SUBMISSION */
     document.getElementById("submission-form").addEventListener("submit", e => {
       e.preventDefault();
       const entry = {
@@ -781,7 +956,6 @@
       return `<span class="pill ${m.cls}">${m.name} · ${totalOf(e)}/30</span>`;
     }
 
-    /* ENTRIES TABLE */
     function renderEntriesTable() {
       const entries = loadEntries().slice().reverse();
       const box = document.getElementById("entries-table");
@@ -812,7 +986,6 @@
     </table>`;
     }
 
-    /* JUDGING MODAL */
     let currentEntryId = null;
     function openJudging(id) {
       currentEntryId = id;
@@ -876,7 +1049,6 @@
       toast("Score saved.");
     });
 
-    /* RESULTS */
     function renderResults() {
       const entries = loadEntries().slice().reverse();
       const scored = entries.filter(isScored);
@@ -885,12 +1057,12 @@
       counts.Pending = entries.length - scored.length;
 
       document.getElementById("medal-summary").innerHTML = `
-    <div class="medal-card"><div class="label">Total Entries</div><div class="count">${entries.length}</div></div>
-    <div class="medal-card"><div class="label">Gold</div><div class="count">${counts.Gold}</div></div>
-    <div class="medal-card"><div class="label">Silver</div><div class="count">${counts.Silver}</div></div>
-    <div class="medal-card"><div class="label">Bronze</div><div class="count">${counts.Bronze}</div></div>
-    <div class="medal-card"><div class="label">Merit</div><div class="count">${counts.Merit}</div></div>
-    <div class="medal-card"><div class="label">Pending</div><div class="count">${counts.Pending}</div></div>`;
+    <div class="medal-card"><div class="count">${entries.length}</div><div class="label">Total Entries</div></div>
+    <div class="medal-card"><div class="count">${counts.Gold}</div><div class="label">Gold</div></div>
+    <div class="medal-card"><div class="count">${counts.Silver}</div><div class="label">Silver</div></div>
+    <div class="medal-card"><div class="count">${counts.Bronze}</div><div class="label">Bronze</div></div>
+    <div class="medal-card"><div class="count">${counts.Merit}</div><div class="label">Merit</div></div>
+    <div class="medal-card"><div class="count">${counts.Pending}</div><div class="label">Pending</div></div>`;
 
       const box = document.getElementById("results-table");
       if (!entries.length) { box.innerHTML = '<div class="empty">No entries yet.</div>'; return; }
@@ -938,7 +1110,6 @@
       renderSubmittedList(); renderEntriesTable(); renderResults();
     });
 
-    /* RUBRIC */
     function renderRubricTable() {
       document.getElementById("rubric-table").innerHTML = `
     <table>
