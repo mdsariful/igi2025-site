@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IGIIDeation 2025 – Judging Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            <div class="crest">IGI</div>
+            <div>
+                <h1>IGIIDeation 2025 · Judging Portal</h1>
+                <p>Committee Submission &amp; Evaluation</p>
+            </div>
+        </div>
+        <div class="row">
+            <span id="connStatus" class="conn-status offline">Connecting…</span>
+            <div class="badge">Judges Only</div>
+        </div>
+    </header>
+
+    <nav>
+        <a class="nav-link" href="index.html">Home</a>
+        <button class="active" data-view="submit">1 · Participant Submission</button>
+        <button data-view="entries">2 · Entries &amp; Judging</button>
+        <button data-view="rubric">Rubric Reference</button>
+    </nav>
+
+    <main>
+        <!-- VIEW 1 -->
+        <section id="view-submit" class="view active">
+            <div class="card">
+                <h2>Participant Submission Form</h2>
+                <div class="sub">Provide Google Drive links for the paper, presentation slides, video presentation and
+                    supporting documents.</div>
+                <form id="submission-form">
+                    <div class="section-title">Team Information</div>
+                    <div class="grid two">
+                        <div><label>Team / Product Name <span class="req">*</span></label><input type="text"
+                                id="teamName" required /></div>
+                        <div><label>Institution / Organization <span class="req">*</span></label><input type="text"
+                                id="institution" required /></div>
+                        <div><label>Team Leader Name <span class="req">*</span></label><input type="text"
+                                id="leaderName" required /></div>
+                        <div><label>Team Leader Email <span class="req">*</span></label><input type="email"
+                                id="leaderEmail" required /></div>
+                    </div>
+                    <div style="margin-top:16px"><label>Short Abstract / Description</label><textarea
+                            id="abstract"></textarea></div>
+                    <div class="section-title">Submission Links</div>
+                    <div class="grid two">
+                        <div><label>Paper Link <span class="req">*</span></label><input type="url" id="linkPaper"
+                                required placeholder="https://drive.google.com/..." /></div>
+                        <div><label>Presentation Slides Link <span class="req">*</span></label><input type="url"
+                                id="linkSlides" required placeholder="https://drive.google.com/..." /></div>
+                        <div><label>Video Presentation Link <span class="req">*</span></label><input type="url"
+                                id="linkVideo" required placeholder="https://drive.google.com/..." /></div>
+                        <div><label>Supporting Documents Link</label><input type="url" id="linkSupport"
+                                placeholder="https://drive.google.com/..." /></div>
+                    </div>
+                    <div class="grid two" style="margin-top:16px">
+                        <div><label>Number of Supporting Documents</label><input type="number" id="supportCount" min="0"
+                                value="0" />
+                            <div class="hint">Rubric #6: 0 = none · 1 = only ONE · 2+ = many remarkable achievements.
+                            </div>
+                        </div>
+                        <div></div>
+                    </div>
+                    <div class="row" style="margin-top:22px">
+                        <button type="submit" class="btn">Submit Entry</button>
+                        <button type="reset" class="btn ghost">Reset</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card">
+                <h2>Submitted Entries</h2>
+                <div class="sub">Shared across all judges via Google Sheets.</div>
+                <div id="submitted-list" class="table-wrap"></div>
+            </div>
+        </section>
+
+        <!-- VIEW 2 -->
+        <section id="view-entries" class="view">
+            <div class="card">
+                <h2>Entries &amp; Committee Judging</h2>
+                <div class="sub">Select an entry to open the rubric scoring sheet.</div>
+                <div id="entries-table" class="table-wrap"></div>
+            </div>
+        </section>
+
+        <!-- VIEW 3 -->
+        <section id="view-rubric" class="view">
+            <div class="card">
+                <h2>Official Rubric – IGIIDeation 2025</h2>
+                <div class="sub">Total possible score: 30 points (6 scored criteria × 5 points).</div>
+                <div id="rubric-table" class="table-wrap"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL -->
+    <div class="modal-backdrop" id="modalBackdrop">
+        <div class="modal">
+            <div class="row" style="justify-content:space-between;margin-bottom:6px">
+                <h2 id="modalTitle" style="margin:0;font-size:18px;color:var(--navy)">Judging Entry</h2>
+                <button class="btn ghost small" id="closeModal">Close</button>
+            </div>
+            <div class="sub" id="modalSub" style="margin-bottom:18px"></div>
+            <div id="criterion-list"></div>
+            <div class="criterion">
+                <h4>7. Jury Comments (if any)</h4>
+                <textarea id="juryComments"></textarea>
+            </div>
+            <div class="criterion">
+                <h4>Judge Name (optional)</h4>
+                <input type="text" id="judgeName" placeholder="e.g. Dr. Ahmad" />
+            </div>
+            <div class="total-bar">
+                <div>
+                    <div class="label">Total Score</div>
+                    <div class="big"><span id="totalScore">0</span> / 30</div>
+                </div>
+                <div id="medalPreview" class="pill pending">Not scored yet</div>
+            </div>
+            <div class="row" style="margin-top:20px">
+                <button class="btn gold" id="saveScore">Save Score</button>
+                <button class="btn ghost" id="cancelScore">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/judge.js"></script>
+</body>
+
+</html>
